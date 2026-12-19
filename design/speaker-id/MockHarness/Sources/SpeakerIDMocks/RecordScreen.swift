@@ -68,15 +68,6 @@ struct RecordScreen: View {
             }
 
             Spacer(minLength: 0)
-
-            VStack(alignment: .trailing, spacing: 6) {
-                Pill(text: "On-device", color: Theme.Status.positive, systemImage: "lock.shield.fill")
-                Text("Dual-track · 48 kHz")
-                    .font(.caption)
-                    .foregroundStyle(Theme.Text.secondary)
-            }
-            .padding(.top, 4)
-            .frame(maxHeight: .infinity, alignment: .top)
         }
         .padding(24)
         .frame(maxWidth: .infinity, alignment: .leading)
