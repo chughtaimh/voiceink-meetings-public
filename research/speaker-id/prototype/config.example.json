@@ -1,0 +1,12 @@
+{
+ "fa_diarize_bin": "/path/to/fa-embed/.build/release/fa-diarize",
+ "models_dir": "/path/to/copy/of/FluidAudio/speaker-diarization",
+ "scratch_dir": "/path/to/scratch",
+ "fa_cache_dir": null,
+ "cache_only": false,
+ "identity_map": null,
+ "embedding": "m256",
+ "thresholds": {"tau": 0.6975, "delta": 0.2385, "min_speech_s": 0, "suggest_tau": 0.7037},
+ "calibration": null,
+ "_note": "Thresholds = development-only operating point of the inline m256 + centroid-cosine variant (2026-12-14 evaluation). Re-derive before use; calibration is written by the evaluation (eval/scripts/50_proto_run.py)."
+}

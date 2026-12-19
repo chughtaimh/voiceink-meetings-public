@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speaker ID: mock-ups · VoiceInk Meetings</title>
+<style>
+  :root { --accent: #6834ff; --text: #1d1d1f; --muted: #6e6e73; --bg: #efefef; --card: #fafafa; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; color: var(--text); background: var(--bg); }
+  header { max-width: 1180px; margin: 0 auto; padding: 48px 32px 8px; }
+  h1 { font-size: 34px; margin: 0 0 6px; letter-spacing: -0.02em; }
+  .lede { color: var(--muted); max-width: 760px; margin: 0; }
+  .lede a { color: var(--accent); text-decoration: none; }
+  nav { max-width: 1180px; margin: 18px auto 0; padding: 0 32px; display: flex; flex-wrap: wrap; gap: 8px; }
+  nav a { font-size: 13px; color: var(--text); text-decoration: none; background: #fff; border: 1px solid rgba(0,0,0,.08); border-radius: 99px; padding: 4px 12px; }
+  nav a:hover { border-color: var(--accent); color: var(--accent); }
+  main { max-width: 1180px; margin: 0 auto; padding: 24px 32px 64px; }
+  figure { margin: 0 0 40px; background: var(--card); border: 1px solid rgba(0,0,0,.08); border-radius: 20px; overflow: hidden; }
+  figure img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+  figcaption { padding: 14px 20px 18px; }
+  figcaption b { display: block; font-size: 16px; }
+  figcaption span { color: var(--muted); }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 8px 0 14px; }
+  dialog { border: none; padding: 0; background: transparent; max-width: 96vw; }
+  dialog img { max-width: 96vw; max-height: 94vh; border-radius: 12px; }
+  dialog::backdrop { background: rgba(0,0,0,.7); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Speaker ID</h1>
+  <p class="lede">High-fidelity mock-ups for VoiceInk Meetings. These are SwiftUI views built from the app’s own Theme, rendered at 2×. People you name become voice prints on this Mac. New meetings name them automatically only at 99.5% or more; below that you get a suggestion to confirm. Read the <a href="SPEC.md">spec</a> for interactions, states and how each screen maps to the backend.</p>
+</header>
+<nav id="toc"></nav>
+<main>
+  <h2>Mock-ups</h2>
+  <div id="shots"></div>
+</main>
+<dialog id="zoom"><img alt=""></dialog>
+<script>
+const shots = [
+  ["01-people", "People page", "A new sidebar page. One quiet line per person. Maya’s page has a single decision (“Name Maya automatically”), three clips to confirm by ear, and details folded away."],
+  ["02-person-details", "Person details, expanded", "“How her voice print was built” lists the meetings it came from, including one skipped for call echo. “How sure it has to be” explains the 99.5% rule in plain words."],
+  ["02b-person-menu", "The “…” menu", "Rare actions stay out of sight: Rename Everywhere, Merge With, Find in Past Meetings, Forget Voice Print."],
+  ["03-transcript", "A transcript with Speaker ID", "Today’s meeting view. Maya was named automatically (green seal). “Samira Chen?” is a suggestion, confirmed in one popover after comparing two clips. Room 3 is unknown and stays as it is."],
+  ["04-review-sheet", "After the meeting: “Who was in this meeting?”", "Appears only when something needs a decision. Names already settled collapse to one line; each suggestion or new voice gets one row."],
+  ["05-settings", "Settings › Speaker ID", "Five rows in the existing Settings style: on/off, who may be named automatically, the after-meeting prompt, scan past meetings, and the on-device privacy note."],
+  ["05b-settings-menu", "“Name automatically” choices", "One pop-up covers both the tier choice and “only people I approve”: People I approve (default), Anyone who’s ready, or No one, just suggest."],
+  ["06-first-run", "First run", "No voice prints yet. One button builds them from the 14 people you’ve already named."],
+  ["07-building", "Building, with skeleton loading", "People appear as their voice prints finish. The rest are skeleton rows, and the detail pane keeps its final shape while it loads."],
+  ["08-needs-more-audio", "Still learning: needs more audio", "Hannah has 2 of the 3 meetings needed. One ring, one sentence, and “Find Hannah…” to look for her in past meetings."],
+  ["09-review-same-person", "Review queue: same person?", "Data fixes come one question at a time. Are Devon Brooks and Devon Weekly the same voice? Listen to both, then merge or keep them apart."],
+  ["10-review-sound-alike", "Review queue: two people who sound alike", "Jordan and Owen are close, so neither is named automatically when either could be speaking. A short “whose voice is this?” round sharpens both."],
+];
+const z = document.getElementById("zoom");
+const open = src => { z.querySelector("img").src = src; z.showModal(); };
+z.addEventListener("click", () => z.close());
+const fig = (src, title, caption) => {
+  const f = document.createElement("figure");
+  f.innerHTML = `<img loading="lazy" src="${src}" alt="${title}"><figcaption><b>${title}</b>${caption ? `<span>${caption}</span>` : ""}</figcaption>`;
+  f.querySelector("img").addEventListener("click", () => open(src));
+  return f;
+};
+shots.forEach(([id, title, cap], i) => {
+  const f = fig(`screens/${id}.png`, `${i + 1}. ${title}`, cap); f.id = id;
+  document.getElementById("shots").appendChild(f);
+  const a = document.createElement("a"); a.href = `#${id}`; a.textContent = title; document.getElementById("toc").appendChild(a);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+.DS_Store
+.build/
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcuserdatad/
+# never commit recordings, transcripts, or secrets
+*.wav
+*.m4a
+*.webm
+Transcripts/
+.env
+*.p12
+*.pem
+*.caf
+*.aiff
+.swiftpm/
+*.keychain-db
+.keychain-password
