@@ -3,6 +3,7 @@ import SwiftUI
 @MainActor
 enum Screens {
     static let all: [(String, () -> AnyView)] = [
+        ("00-record", { AnyView(RecordScreen()) }),
         ("01-people", { AnyView(PeopleScreen()) }),
         ("02-person-details", { AnyView(PeopleScreen(expanded: true, scroll: 282)) }),
         ("02b-person-menu", { AnyView(PeopleScreen(menuOpen: true)) }),
